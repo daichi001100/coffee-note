@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>gallery</title>
+<style>
+body{background:#1c130c;color:#f1e6d6;font:12px -apple-system,sans-serif;margin:12px}
+#g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.c{background:#2c1f15;border-radius:10px;padding:4px;text-align:center}
+.c svg{width:100%;display:block}
+</style>
+<div id="g"></div>
+<script>
+/*CHARS*/
+const params=new URLSearchParams(location.search);
+const pose=params.get('pose')||'cheer';
+document.getElementById('g').innerHTML=[...COUNTRIES.map(c=>c.c),'__'].map(c=>`<div class="c">${charSVG(c,{pose,crown:params.has('crown')})}<div>${c} ${(COUNTRY[c]||{}).nj||''}</div></div>`).join('');
+</script>
